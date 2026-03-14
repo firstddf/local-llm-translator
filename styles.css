@@ -1,0 +1,39 @@
+/* 翻译容器样式 - 保持原文和翻译在同一行 */
+.local-translate-container {
+  display: inline-block;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* 原文样式 */
+.local-translate-original {
+  display: block;
+  color: #1f2937;
+  font-size: 1em;
+}
+
+/* 翻译注释样式 */
+.local-translate-comment {
+  display: block;
+  color: #10b981;  /* 绿色，醒目不刺眼 */
+  font-size: 0.85em;
+  margin-top: 2px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* 避免代码块被误处理 */
+code .local-translate-comment,
+pre .local-translate-comment,
+code .local-translate-original,
+pre .local-translate-original,
+code .local-translate-container,
+pre .local-translate-container {
+  display: none !important;
+}
+
+/* 段落内的翻译保持块级显示 */
+p .local-translate-container {
+  display: inline-block;
+  vertical-align: top;
+}

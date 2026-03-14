@@ -1,0 +1,28 @@
+# llama.cpp 可执行文件（体积大，用户自行下载）
+llama/
+*.exe
+*.dll
+
+# 日志文件
+log/
+log.txt
+*.log
+
+# 压缩包（单独作为 Release 附件）
+*.zip
+
+# 临时文件
+temp_*.js
+*.tmp
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

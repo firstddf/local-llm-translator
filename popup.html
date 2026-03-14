@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>本地翻译</title>
+  <style>
+    body {
+      width: 250px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    h3 {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      color: #1f2937;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #005a9e;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+    .status {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 10px;
+      padding: 8px;
+      background: #f3f4f6;
+      border-radius: 4px;
+    }
+    .mode-buttons {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 6px 5px;
+      font-size: 12px;
+      background: #6b7280;
+      margin-bottom: 0;
+    }
+    .mode-btn.active {
+      background: #059669;
+    }
+    .mode-btn:hover {
+      background: #4b5563;
+    }
+    .mode-btn.active:hover {
+      background: #047857;
+    }
+    .settings-link {
+      display: block;
+      text-align: center;
+      color: #0078d7;
+      text-decoration: none;
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 8px;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+    }
+    .settings-link:hover {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <h3>本地模型翻译</h3>
+  <button id="translateBtn">翻译当前页面</button>
+  <div class="mode-buttons">
+    <button class="mode-btn" data-mode="contrast">英汉对照</button>
+    <button class="mode-btn" data-mode="replace">替换中文</button>
+    <button class="mode-btn" data-mode="original">恢复英文</button>
+  </div>
+  <button id="saveLogsBtn" style="background: #059669;">💾 保存日志</button>
+  <div class="status" id="status">模型：加载中...</div>
+  <a href="#" class="settings-link" id="settingsLink">⚙ 设置</a>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
