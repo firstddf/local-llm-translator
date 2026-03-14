@@ -1,206 +1,208 @@
-# Local LLM Web Translator Chrome Extension
+# 本地模型网页翻译插件 v1.0
 
-A Chrome extension that translates English web pages to Chinese using local LLM models. Works completely offline, ensuring privacy and security.
+## 项目简介
 
-## Features
+这是一个基于本地 LLM 模型的 Chrome 扩展插件，支持将英文网页翻译成中文，完全本地运行，无需联网，保护隐私。
 
-### Three Translation Modes
-1. **Contrast Mode** - Show original text (with gray wavy underline) and translation (green bold)
-2. **Replace Mode** - Show only translation for a cleaner page
-3. **Original Mode** - Refresh page to show original English
+## 功能特性
 
-### Core Features
-- ✅ Batch Translation - Translate 50 texts at once for better performance
-- ✅ Scroll Translation - Automatically translate new content when scrolling
-- ✅ Shadow DOM Support - Translate dynamically loaded content
-- ✅ Smart Recognition - Automatically distinguish between tags and article content
-- ✅ Logging System - Complete debug logs with save functionality
+### 三种翻译模式
+1. **英汉对照** - 显示原文（带灰色波浪下划线）和译文（绿色粗体）
+2. **替换中文** - 只显示译文，页面更简洁
+3. **恢复英文** - 刷新页面，恢复原始英文
 
-## Installation
+### 核心功能
+- ✅ 批量翻译 - 一次翻译 50 条文本，提高速度
+- ✅ 滚动翻译 - 向下滚动时自动翻译新内容
+- ✅ Shadow DOM 支持 - 支持翻译动态加载的内容
+- ✅ 智能识别 - 自动区分标签和文章内容
+- ✅ 日志系统 - 完整的调试日志，支持保存
 
-### 1. Install Chrome Extension
+## 安装步骤
 
-1. Open Chrome browser
-2. Go to `chrome://extensions/`
-3. Enable "Developer mode" in the top right
-4. Click "Load unpacked"
-5. Select the `release` folder
-6. Extension installed
+### 1. 安装 Chrome 扩展
 
-### 2. Start Local Model Service
+1. 打开 Chrome 浏览器
+2. 访问 `chrome://extensions/`
+3. 开启右上角的"开发者模式"
+4. 点击"加载已解压的扩展程序"
+5. 选择 `release` 文件夹
+6. 扩展安装完成
 
-1. Download llama.cpp and translation model
-2. Modify model path in `start-server.bat`
-3. Double-click to run `start-server.bat`
-4. Wait for service to start (default port: 8080)
+### 2. 启动本地模型服务
 
-### 3. Configure Extension
+1. 确保已下载 llama.cpp 和翻译模型
+2. 修改 `start-server.bat` 中的模型路径
+3. 双击运行 `start-server.bat`
+4. 等待服务启动（默认端口：8080）
 
-1. Click extension icon in browser toolbar
-2. Click "⚙ Settings"
-3. Confirm API endpoint is `http://localhost:8080`
-4. Set target language to "Chinese"
+### 3. 配置插件
 
-## Usage
+1. 点击浏览器工具栏的扩展图标
+2. 点击"⚙ 设置"
+3. 确认 API 端点为 `http://localhost:8080`
+4. 设置目标语言为"中文"
 
-1. Open any English web page
-2. Click extension icon to open popup
-3. Click "Translate Current Page" button
-4. Page will be translated to Chinese
-5. Scroll down, new content will be automatically translated
-6. Switch between three translation modes
+## 使用方法
 
-## System Requirements
+1. 打开任意英文网页
+2. 点击扩展图标打开 popup
+3. 点击"翻译当前页面"按钮
+4. 页面将自动翻译为中文
+5. 向下滚动时，新内容会自动翻译
+6. 可切换三种翻译模式
 
-- Chrome browser 88 or higher
+## 系统要求
+
+- Chrome 浏览器 88 或更高版本
 - Windows 10/11
-- Local LLM model (Qwen3.5-4B or higher recommended)
-- At least 8GB RAM (16GB recommended)
-- GPU acceleration (optional, but highly recommended)
+- 本地 LLM 模型（推荐 Qwen3.5-4B 或更高）
+- 至少 8GB 内存（推荐 16GB）
+- GPU 加速（可选，但强烈推荐）
 
-## File Structure
+## 文件结构
 
 ```
 release/
-├── manifest.json          # Extension configuration
-├── background.js          # Service Worker, handles translation requests
-├── content.js             # Content script, page text extraction and rendering
-├── popup.html             # Popup UI HTML
-├── popup.js               # Popup UI logic
-├── options.html           # Settings page HTML
-├── options.js             # Settings page logic
-├── styles.css             # Stylesheet
-├── start-server.bat       # Startup script
-├── icon16.png             # Extension icon 16x16
-├── icon48.png             # Extension icon 48x48
-├── icon128.png            # Extension icon 128x128
-└── README.md              # User documentation
+├── manifest.json          # 扩展配置文件
+├── background.js          # Service Worker，处理翻译请求
+├── content.js            # 内容脚本，页面文本提取和渲染
+├── popup.html            # 弹出界面 HTML
+├── popup.js              # 弹出界面逻辑
+├── options.html          # 设置页面 HTML
+├── options.js            # 设置页面逻辑
+├── styles.css            # 样式文件
+├── start-server.bat      # 启动脚本
+├── icon16.png            # 扩展图标 16x16
+├── icon48.png            # 扩展图标 48x48
+├── icon128.png           # 扩展图标 128x128
+└── README.md             # 使用说明
 ```
 
-## Technical Details
+## 技术说明
 
-### API Configuration
+### API 配置
 
-- Default endpoint: `http://localhost:8080`
-- Request method: `POST`
-- Request path: `/completion`
-- Context length: 4096
-- Temperature: 0.3
+- 默认端点：`http://localhost:8080`
+- 请求方式：`POST`
+- 请求路径：`/completion`
+- 上下文长度：4096
+- 温度参数：0.3
 
-### Translation Process
+### 翻译流程
 
-1. Extract page text (up to 50 items/batch)
-2. Build batch translation prompt
-3. Send to local LLM service
-4. Parse translation results
-5. Render to page according to mode
+1. 提取页面文本（最多 50 条/批次）
+2. 构建批量翻译 Prompt
+3. 发送到本地 LLM 服务
+4. 解析翻译结果
+5. 根据模式渲染到页面
 
-### Performance Optimization
+### 性能优化
 
-- Batch translation reduces request count
-- Scroll delay 500ms to avoid frequent triggers
-- WeakSet marks translated nodes
-- Log limit (max 1000 entries)
+- 批量翻译减少请求次数
+- 滚动延迟 500ms 避免频繁触发
+- WeakSet 标记已翻译节点
+- 日志数量限制（最多 1000 条）
 
-## FAQ
+## 常见问题
 
-### Q: Translation result is original text
+### Q: 翻译结果为原文
 **A:** 
-1. Check if llama.cpp server is running
-2. Visit `http://localhost:8080` to confirm service is working
-3. Confirm model supports Chinese translation
-4. Check model path configuration
+1. 检查 llama.cpp server 是否运行
+2. 访问 `http://localhost:8080` 确认服务正常
+3. 确认模型支持中文翻译
+4. 检查模型路径配置是否正确
 
-### Q: Slow translation speed
+### Q: 翻译速度慢
 **A:**
-1. Use GPU acceleration (add `-ngl 99` parameter)
-2. Reduce context length (modify `-c` parameter)
-3. Use smaller model (e.g., Qwen3.5-2B)
-4. Reduce batch size (modify 50 in code)
+1. 使用 GPU 加速（添加 `-ngl 99` 参数）
+2. 减少上下文长度（修改 `-c` 参数）
+3. 使用更小的模型（如 Qwen3.5-2B）
+4. 降低批处理数量（修改代码中的 50）
 
-### Q: Some content not translated
+### Q: 某些内容没有翻译
 **A:**
-1. Code blocks and form elements are automatically skipped
-2. Translated content won't be translated again
-3. Click "Translate Current Page" to rescan
-4. Refresh page and translate again
+1. 代码块和表单元素会被自动跳过
+2. 已翻译的内容不会重复翻译
+3. 点击"翻译当前页面"重新扫描
+4. 刷新页面后重新翻译
 
-### Q: Mode switch no response
+### Q: 模式切换无反应
 **A:**
-1. "Original Mode" refreshes page, this is normal behavior
-2. Check browser console for errors
-3. Reload extension and retry
+1. "恢复英文"模式会刷新页面，这是正常行为
+2. 检查浏览器控制台是否有错误
+3. 重新加载扩展后重试
 
-## Debugging
+## 调试方法
 
-### View Logs
+### 查看日志
 
-1. **Content Script Logs**: 
-   - Right-click page → Inspect → Console
-   - Filter `content.js` related logs
+1. **Content Script 日志**: 
+   - 右键页面 → 检查 → Console
+   - 筛选 `content.js` 相关日志
 
-2. **Service Worker Logs**:
-   - Go to `chrome://extensions/`
-   - Find extension → View: Service Worker
-   - Open Developer Tools
+2. **Service Worker 日志**:
+   - 访问 `chrome://extensions/`
+   - 找到扩展 → 查看视图：Service Worker
+   - 打开开发者工具
 
-3. **Save Logs**:
-   - Click "💾 Save Logs" button in popup
-   - Log file saved to Downloads folder
+3. **保存日志**:
+   - 点击 popup 中的"💾 保存日志"按钮
+   - 日志文件保存在下载文件夹
 
-### Test Page
+### 测试页面
 
-Open `test.html` file for functional testing
+打开 `test.html` 文件进行功能测试
 
-## Changelog
+## 更新日志
 
 ### v1.0 (2026-03-14)
-- ✅ Initial release
-- ✅ Three translation modes support
-- ✅ Batch translation feature
-- ✅ Scroll translation feature
-- ✅ Shadow DOM support
-- ✅ Complete logging system
-- ✅ Local model integration
+- ✅ 初始版本发布
+- ✅ 支持三种翻译模式
+- ✅ 批量翻译功能
+- ✅ 滚动翻译功能
+- ✅ Shadow DOM 支持
+- ✅ 完整的日志系统
+- ✅ 本地模型集成
 
-## Developer Information
+## 开发者说明
 
-### Repository
+### 项目地址
 - GitHub: https://github.com/firstddf
 - Gitee: https://gitee.com/firstddf
 
-### Build Release Package
+### 构建发布包
 
 ```bash
-# Create release folder
+# 创建 release 文件夹
 mkdir release
 
-# Copy necessary files
+# 复制必要文件
 xcopy *.js release\ /Y
 xcopy *.html release\ /Y
 xcopy *.css release\ /Y
 xcopy *.png release\ /Y
 xcopy *.bat release\ /Y
 
-# Create release package
+# 打包发布
 ```
 
-### Contributing
+### 贡献代码
 
-Issues and Pull Requests are welcome!
+欢迎提交 Issue 和 Pull Request！
 
-## License
+## 许可证
 
 GPL-3.0 License
 
-## Acknowledgments
+## 致谢
 
-- llama.cpp team
-- Qwen model team
-- Chrome extension documentation
+- llama.cpp 团队
+- Qwen 模型团队
+- Chrome 扩展文档
 
 ---
 
-**Author**: firstddf  
-**Release Date**: 2026-03-14  
-**Version**: v1.0
+**作者**: firstddf  
+**发布日期**: 2026-03-14  
+**版本**: v1.0
